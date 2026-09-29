@@ -24,8 +24,8 @@ jobs:
       - uses: actions/checkout@main
       - name: Build Static
         run: |
-          apk add --no-cache build-base make musl binutils
-          make musl
+          apk add --no-cache build-base make
+          make s CC=gcc
       - name: Upload
         uses: actions/upload-artifact@main
         with:
@@ -40,15 +40,15 @@ jobs:
         include:
           - desc: "Linux-Dynamic"
             os: ubuntu-latest
-            cmd: make c
+            cmd: make
             artifact: linux-dynamic
           - desc: "Windows"
             os: windows-latest
-            cmd: make OS=Windows_NT
+            cmd: make
             artifact: windows-executable
           - desc: "macOS"
             os: macos-latest
-            cmd: make mac
+            cmd: make
             artifact: macos-executable
     steps:
       - uses: actions/checkout@main
